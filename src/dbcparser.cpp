@@ -233,7 +233,7 @@ CANdb::CanDbOrError parse(peg::parser& pegParser, const std::string& data)
         auto startBit = take_back(numbers);
 
         auto signal_name = take_back(idents);
-
+        
         if (mux) {
             sigMuxName = muxName;
             sigMuxNdx = static_cast<std::uint8_t>(muxNdx);
@@ -241,10 +241,11 @@ CANdb::CanDbOrError parse(peg::parser& pegParser, const std::string& data)
         }
 
         signals.push_back(
-            CANsignal{ signal_name, static_cast<std::uint8_t>(startBit), static_cast<std::uint8_t>(signalSize),
+            CANsignal{ signal_name, static_cast<std::uint16_t>(startBit), static_cast<std::uint8_t>(signalSize),
                 byteOrder, valueSigned, static_cast<float>(factor), static_cast<float>(offset), static_cast<float>(min),
                 static_cast<float>(max), unit, receiver, sigMuxName, sigMuxNdx });
-    };
+        cdb_debug("Signalpipa: startBit {}, signal_name {}", startBit, signal_name);
+    };  
     return pegParser.parse(noTabsData.c_str())
         ? CANdb::CanDbOrError(can_db)
         : tl::make_unexpected(CANdb::make_error_code(CANdb::ErrorType::ParsingFailed));

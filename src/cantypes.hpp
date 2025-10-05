@@ -20,7 +20,7 @@ struct CANsignal {
     enum MuxIndex { /*mux slot 0 .. 253 */ MuxMaster = 0xFE, NonMuxed = 0xFF };
 
     // Constructor required for vs2015
-    CANsignal(std::string _signal_name, std::uint8_t _startBit, std::uint8_t _signalSize,
+    CANsignal(std::string _signal_name, std::uint16_t _startBit, std::uint8_t _signalSize,
         CANsignal::ByteOrder _byteOrder, CANsignal::SignType _valueSigned, float _factor, float _offset, float _min,
         float _max, std::string _unit, std::vector<std::string> _receiver, const std::string& _mux = "",
         std::uint8_t _muxNdx = 0)
@@ -41,8 +41,8 @@ struct CANsignal {
     }
 
     std::string signal_name;
-    std::uint8_t startBit;
-    std::uint8_t signalSize;
+    std::uint16_t startBit;
+    std::uint16_t signalSize;
     CANsignal::ByteOrder byteOrder;
     CANsignal::SignType valueSigned;
     float factor;
